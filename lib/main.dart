@@ -1,13 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'core/routing/app_shell.dart';
+import 'core/data/lend_ledger_state.dart';
+import 'features/auth/welcome_screen.dart';
 import 'core/theme/app_theme.dart';
 import 'core/theme/text_scale_provider.dart';
 
 void main() {
   runApp(
-    ChangeNotifierProvider(
-      create: (_) => TextScaleProvider(),
+    MultiProvider(
+      providers: [
+        ChangeNotifierProvider(create: (_) => TextScaleProvider()),
+        ChangeNotifierProvider(create: (_) => LendLedgerState()),
+      ],
       child: const LendLedgerApp(),
     ),
   );
@@ -34,7 +38,7 @@ class LendLedgerApp extends StatelessWidget {
           child: child ?? const SizedBox.shrink(),
         );
       },
-      home: const AppShell(),
+      home: const WelcomeScreen(),
     );
   }
 }

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../core/theme/app_colors.dart';
+import '../models/loan.dart';
 
 class StatusBadge extends StatelessWidget {
   const StatusBadge({
@@ -30,6 +31,17 @@ class StatusBadge extends StatelessWidget {
         label: 'Closed',
         color: AppColors.secondaryText,
       );
+
+  factory StatusBadge.fromLoanStatus(LoanStatus status) {
+    switch (status) {
+      case LoanStatus.active:
+        return StatusBadge.active();
+      case LoanStatus.overdue:
+        return StatusBadge.overdue();
+      case LoanStatus.closed:
+        return StatusBadge.closed();
+    }
+  }
 
   @override
   Widget build(BuildContext context) {

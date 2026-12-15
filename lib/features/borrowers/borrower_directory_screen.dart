@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import '../../core/data/sample_data.dart';
+import 'package:provider/provider.dart';
+import '../../core/data/lend_ledger_state.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/utils/currency_formatter.dart';
 import '../../shared/models/borrower.dart';
@@ -23,7 +24,8 @@ class _BorrowerDirectoryScreenState extends State<BorrowerDirectoryScreen> {
   @override
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
-    final filteredBorrowers = SampleData.borrowers.where((b) {
+    final borrowers = context.watch<LendLedgerState>().borrowers;
+    final filteredBorrowers = borrowers.where((b) {
       final matchesFilter = switch (_filter) {
         _BorrowerFilter.all => true,
         _BorrowerFilter.active => b.status == BorrowerStatus.active,
